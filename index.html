@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gazon Vert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            height: 100vh;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, #2d5016 0%, #1a3d0a 100%);
+            overflow: hidden;
+        }
+
+        .grass-container {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .grass-blade {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to top, #1a5f0f, #4CAF50);
+            transform-origin: bottom center;
+            border-radius: 50% 50% 0 0;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        
+
+        .image-on-grass {
+            position: absolute;
+            bottom: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 300px;
+            max-height: 300px;
+            object-fit: contain;
+            z-index: 10;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            animation: float 3s ease-in-out infinite;
+        
+        }
+
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0px);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(2deg);
+            }
+
+            75% {
+                transform: rotate(-2deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ground">
+        <div class="grass-container" id="grassContainer"></div>
+    </div>
+
+    <script>
+        const container = document.getElementById('grassContainer');
+        const numBlades = 800;
+
+        for (let i = 0; i < numBlades; i++) {
+            const blade = document.createElement('div');
+            blade.className = 'grass-blade';
+
+            const x = Math.random() * 100;
+            const h = 30 + Math.random() * 50;
+            const delay = Math.random() * 3;
+            const duration = 2 + Math.random() * 2;
+            const greenShade = Math.floor(Math.random() * 3);
+
+            let color1, color2;
+            if (greenShade === 0) {
+                color1 = '#1a5f0f';
+                color2 = '#4CAF50';
+            } else if (greenShade === 1) {
+                color1 = '#1e6b12';
+                color2 = '#5cb85c';
+            } else {
+                color1 = '#145c0d';
+                color2 = '#3d9140';
+            }
+
+            blade.style.left = x + '%';
+            blade.style.height = h + 'px';
+            blade.style.animationDelay = delay + 's';
+            blade.style.animationDuration = duration + 's';
+            blade.style.background = `linear-gradient(to top, ${color1}, ${color2})`;
+            blade.style.width = (2 + Math.random() * 2) + 'px';
+
+            container.appendChild(blade);
+        }
+    </script>
+</body>
+
+</html>
